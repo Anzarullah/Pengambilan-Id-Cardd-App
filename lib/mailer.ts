@@ -12,7 +12,7 @@ export async function sendQrEmail(p: { to: string; nama: string; link: string })
       console.log(`\n[DEV MAIL] untuk ${p.nama} <${p.to}>\n${p.link}\n`);
       return;
     }
-    throw new Error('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');
+    throw new Error('Brevo Api Key Belum Dikonfigurasi (BREVO_API_KEY)');
   }
 
   const replyTo = process.env.MAIL_REPLY_TO;
