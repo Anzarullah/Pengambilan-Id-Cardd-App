@@ -6,6 +6,10 @@ const esc = (s: string) =>
 
 export async function sendQrEmail(p: { to: string; nama: string; link: string }) {
   const apiKey = process.env.BREVO_API_KEY;
+  const from = process.env.MAIL_FROM?.trim();
+  if (apiKey && !from) {
+    throw new Error('MAIL_FROM kosong di environment server ini');
+  }
 
   if (!apiKey) {
     if (process.env.NODE_ENV !== 'production') {
