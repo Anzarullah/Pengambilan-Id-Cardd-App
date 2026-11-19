@@ -1,17 +1,12 @@
 import QRCode from 'qrcode';
 import { lookupToken } from '@/lib/tokens';
+import CardStatus from './CardStatus';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'ID Card',
   robots: { index: false, follow: false },
   referrer: 'no-referrer' as const,
-};
-
-const STATUS_TEXT = {
-  pending: 'Belum diambil. Tunjukkan QR ini di meja pengambilan.',
-  handed_over: 'ID card sudah diserahkan.',
-  confirmed: 'Pengambilan sudah dikonfirmasi.',
 };
 
 export default async function CardPage({ params }: { params: Promise<{ token: string }> }) {
@@ -42,7 +37,7 @@ export default async function CardPage({ params }: { params: Promise<{ token: st
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={qr} alt="QR pengambilan ID card" className="mx-auto w-64 h-64" />
-        <p className="text-sm text-gray-700">{STATUS_TEXT[info.status]}</p>
+        <CardStatus token={token} initialStatus={info.status} />
       </div>
     </main>
   );
