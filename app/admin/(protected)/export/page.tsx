@@ -2,30 +2,28 @@ import { getExportRows } from '@/lib/export-data';
 
 export const dynamic = 'force-dynamic';
 
+const OPTIONS = [
+  { label: 'Sudah + Belum (2 sheet / 2 halaman)', scope: 'semua' },
+  { label: 'Hanya yang sudah ambil', scope: 'sudah' },
+  { label: 'Hanya yang belum ambil', scope: 'belum' },
+];
+
 export default async function ExportPage() {
   const rows = await getExportRows();
   const sudah = rows.filter((r) => r.status !== 'pending').length;
-  const belum = rows.length - sudah;
-
-  const Btn = ({ href, children }: { href: string; children: React.ReactNode }) => (
-    <a href={href} className="border rounded-lg px-4 py-2 text-sm text-center bg-white">{children}</a>
-  );
 
   return (
     <div className="space-y-4">
-      <h1 className="text-lg font-semibold">Export data pengambilan</h1>
-      <p className="text-sm text-gray-600">Sudah ambil: <b>{sudah}</b> · Belum ambil: <b>{belum}</b></p>
-
-      {[
-        { label: 'Sudah + Belum (2 sheet / 2 halaman)', scope: 'semua' },
-        { label: 'Hanya yang sudah ambil', scope: 'sudah' },
-        { label: 'Hanya yang belum ambil', scope: 'belum' },
-      ].map((o) => (
-        <div key={o.scope} className="bg-white rounded-xl shadow p-4 space-y-2">
-          <p className="font-medium text-sm">{o.label}</p>
+      <div>
+        <h1 className="text-lg font-semibold tracking-tight">Export data</h1>
+        <p className="text-sm text-muted">Sudah ambil {sudah} · Belum ambil {rows.length - sudah}</p>
+      </div>
+      {OPTIONS.map((o) => (
+        <div key={o.scope} className="card space-y-3">
+          <p className="text-sm font-medium">{o.label}</p>
           <div className="grid grid-cols-2 gap-2">
-            <Btn href={`/api/admin/export?format=xlsx&scope=${o.scope}`}>Excel (.xlsx)</Btn>
-            <Btn href={`/api/admin/export?format=pdf&scope=${o.scope}`}>PDF</Btn>
+            <a href={`/api/admin/export?format=xlsx&scope=${o.scope}`} className="btn-ghost">Excel (.xlsx)</a>
+            <a href={`/api/admin/export?format=pdf&scope=${o.scope}`} className="btn-ghost">PDF</a>
           </div>
         </div>
       ))}

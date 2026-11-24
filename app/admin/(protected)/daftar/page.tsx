@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 type Item = { id: string; nama: string; tempatTugas: string; status: 'pending' | 'handed_over' | 'confirmed'; handedAt: string | null };
 const LABEL = { pending: 'Belum', handed_over: 'Diserahkan', confirmed: 'Dikonfirmasi' };
+const BADGE = { pending: 'bg-subtle text-muted', handed_over: 'bg-info text-info-fg', confirmed: 'bg-ok text-ok-fg' };
 
 export default function DaftarPage() {
   const [q, setQ] = useState('');
@@ -37,21 +38,21 @@ export default function DaftarPage() {
     load();
   }
 
-  return (
+    return (
     <div className="space-y-3">
-      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari nama..."
-        className="w-full border rounded-lg px-3 py-2" />
-      {msg && <p className="text-sm bg-blue-50 text-blue-900 rounded-lg p-2">{msg}</p>}
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari nama..." className="input" />
+      {msg && <p className="alert-info">{msg}</p>}
       <ul className="space-y-2">
         {items.map((i) => (
-          <li key={i.id} className="bg-white rounded-xl shadow p-3 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="font-medium truncate">{i.nama}</p>
-              <p className="text-sm text-gray-600 truncate">{i.tempatTugas} · {LABEL[i.status]}</p>
+          <li key={i.id} className="card flex items-center justify-between gap-3 !p-3">
+            <div className="min-w-0 space-y-1">
+              <p className="truncate font-medium">{i.nama}</p>
+              <p className="truncate text-sm text-muted">{i.tempatTugas}</p>
+              <span className={`badge ${BADGE[i.status]}`}>{LABEL[i.status]}</span>
             </div>
             {i.status === 'pending'
-              ? <button onClick={() => handover(i.id)} className="bg-black text-white rounded-lg px-3 py-1.5 text-sm shrink-0">Serahkan</button>
-              : <button onClick={() => undo(i.id)} className="border rounded-lg px-3 py-1.5 text-sm shrink-0">Undo</button>}
+              ? <button onClick={() => handover(i.id)} className="btn-primary shrink-0 !px-3 !py-1.5">Serahkan</button>
+              : <button onClick={() => undo(i.id)} className="btn-ghost shrink-0 !px-3 !py-1.5">Undo</button>}
           </li>
         ))}
       </ul>

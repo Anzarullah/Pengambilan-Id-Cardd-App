@@ -38,27 +38,26 @@ export default function CardStatus({ token, initialStatus }: { token: string; in
     setBusy(false);
   }
 
-  if (status === 'confirmed')
-    return <p className="text-sm bg-green-50 text-green-800 rounded-lg p-3">Pengambilan sudah dikonfirmasi. Terima kasih.</p>;
+    if (status === 'confirmed')
+    return <p className="alert-ok">Pengambilan sudah dikonfirmasi. Terima kasih.</p>;
 
   if (status === 'pending')
-    return <p className="text-sm text-gray-700">Belum diambil. Tunjukkan QR ini ke petugas. Setelah discan, kamu bisa keluar antrean dan menekan konfirmasi di halaman ini.</p>;
+    return (
+      <p className="text-sm text-muted">
+        Belum diambil. Tunjukkan QR ini ke petugas. Setelah discan, kamu bisa keluar antrean dan
+        menekan konfirmasi di halaman ini.
+      </p>
+    );
 
   return (
     <div className="space-y-3 text-left">
-      <p className="text-sm bg-amber-50 text-amber-900 rounded-lg p-3">
-        QR sudah discan. Tekan tombol di bawah setelah kartu ada di tanganmu.
-      </p>
-      <input
-        value={collector} onChange={(e) => setCollector(e.target.value)} maxLength={100}
-        placeholder="Diambil oleh (opsional, isi jika dititipkan)"
-        className="w-full border rounded-lg px-3 py-2 text-sm"
-      />
-      <button onClick={confirm} disabled={busy}
-        className="w-full bg-black text-white rounded-lg py-2 disabled:opacity-50">
+      <p className="alert-warn">QR sudah discan. Tekan tombol di bawah setelah kartu ada di tanganmu.</p>
+      <input value={collector} onChange={(e) => setCollector(e.target.value)} maxLength={100}
+        placeholder="Diambil oleh (opsional, isi jika dititipkan)" className="input" />
+      <button onClick={confirm} disabled={busy} className="btn-primary w-full">
         {busy ? 'Memproses...' : 'Saya sudah menerima ID card'}
       </button>
-      {err && <p className="text-sm text-red-600">{err}</p>}
+      {err && <p className="alert-err">{err}</p>}
     </div>
   );
 }

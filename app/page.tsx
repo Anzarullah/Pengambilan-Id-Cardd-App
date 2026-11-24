@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import ThemeToggle from '@/components/ThemeToggle';
 
 type State = 'idle' | 'loading' | 'done' | 'error';
 
@@ -27,31 +28,31 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-dvh flex items-center justify-center p-4 bg-gray-50">
-      <div className="w-full max-w-sm bg-white rounded-2xl shadow p-6 space-y-4">
-        <h1 className="text-xl font-semibold">Pengambilan ID Card</h1>
-        <p className="text-sm text-gray-600">
-          Masukkan email yang terdaftar. Tautan berisi QR akan dikirim ke email tersebut.
-        </p>
+    <main className="grid min-h-dvh place-items-center p-4">
+      <div className="fixed right-3 top-3"><ThemeToggle /></div>
+      <div className="w-full max-w-sm space-y-6">
+        <header className="space-y-1 text-center">
+          <p className="text-xs font-medium uppercase tracking-widest text-muted">MagangHub Batch 3</p>
+          <h1 className="text-2xl font-semibold tracking-tight">Pengambilan ID Card</h1>
+        </header>
 
-        {state === 'done' ? (
-          <p className="text-sm bg-green-50 text-green-800 rounded-lg p-3">{msg}</p>
-        ) : (
-          <form onSubmit={submit} className="space-y-3">
-            <input
-              type="email" required autoComplete="email" placeholder="email@contoh.com"
-              value={email} onChange={(e) => setEmail(e.target.value)}
-              className="w-full border rounded-lg px-3 py-2"
-            />
-            <button
-              disabled={state === 'loading'}
-              className="w-full bg-black text-white rounded-lg py-2 disabled:opacity-50"
-            >
-              {state === 'loading' ? 'Memproses...' : 'Kirim tautan QR'}
-            </button>
-            {state === 'error' && <p className="text-sm text-red-600">{msg}</p>}
-          </form>
-        )}
+        <div className="card space-y-4">
+          <p className="text-sm text-muted">
+            Masukkan email yang terdaftar. Tautan berisi QR akan dikirim ke email tersebut.
+          </p>
+          {state === 'done' ? (
+            <p className="alert-ok">{msg}</p>
+          ) : (
+            <form onSubmit={submit} className="space-y-3">
+              <input type="email" required autoComplete="email" placeholder="email@contoh.com"
+                value={email} onChange={(e) => setEmail(e.target.value)} className="input" />
+              <button disabled={state === 'loading'} className="btn-primary w-full">
+                {state === 'loading' ? 'Memproses...' : 'Kirim tautan QR'}
+              </button>
+              {state === 'error' && <p className="alert-err">{msg}</p>}
+            </form>
+          )}
+        </div>
       </div>
     </main>
   );

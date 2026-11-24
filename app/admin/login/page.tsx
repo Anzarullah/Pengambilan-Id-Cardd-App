@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { createSupabaseServer } from '@/lib/supabase-server';
+import ThemeToggle from '@/components/ThemeToggle';
 
 export default async function LoginPage({
   searchParams,
@@ -18,15 +19,17 @@ export default async function LoginPage({
   }
 
   return (
-    <main className="min-h-dvh flex items-center justify-center p-4 bg-gray-50">
-      <form action={login} className="w-full max-w-sm bg-white rounded-2xl shadow p-6 space-y-3">
-        <h1 className="text-xl font-semibold">Login Admin</h1>
-        <input name="email" type="email" required placeholder="Email"
-          className="w-full border rounded-lg px-3 py-2" />
-        <input name="password" type="password" required placeholder="Password"
-          className="w-full border rounded-lg px-3 py-2" />
-        {error && <p className="text-sm text-red-600">Email atau password salah.</p>}
-        <button className="w-full bg-black text-white rounded-lg py-2">Masuk</button>
+    <main className="grid min-h-dvh place-items-center p-4">
+      <div className="fixed right-3 top-3"><ThemeToggle /></div>
+      <form action={login} className="card w-full max-w-sm space-y-4">
+        <div>
+          <h1 className="text-xl font-semibold tracking-tight">Login Admin</h1>
+          <p className="text-sm text-muted">Pengambilan ID Card</p>
+        </div>
+        <input name="email" type="email" required placeholder="Email" autoComplete="username" className="input" />
+        <input name="password" type="password" required placeholder="Password" autoComplete="current-password" className="input" />
+        {error && <p className="alert-err">Email atau password salah.</p>}
+        <button className="btn-primary w-full">Masuk</button>
       </form>
     </main>
   );

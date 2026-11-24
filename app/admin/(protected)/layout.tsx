@@ -1,7 +1,8 @@
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { requireAdmin } from '@/lib/auth';
 import { createSupabaseServer } from '@/lib/supabase-server';
+import AdminNav from '@/components/AdminNav';
+import ThemeToggle from '@/components/ThemeToggle';
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const admin = await requireAdmin();
@@ -15,20 +16,18 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 
   return (
-    <div className="min-h-dvh bg-gray-50">
-      <header className="flex items-center justify-between gap-3 bg-white border-b px-4 py-3">
-        <nav className="flex gap-4 text-sm">
-          <Link href="/admin" className="font-medium">Dashboard</Link>
-          <Link href="/admin/import">Import Excel</Link>
-          <Link href="/admin/scan">Scan</Link>
-          <Link href="/admin/daftar">Daftar</Link>
-          <Link href="/admin/export">Export</Link>
-        </nav>
-        <form action={logout}>
-          <button className="text-sm text-gray-600 underline">Keluar</button>
-        </form>
+    <div className="min-h-dvh">
+      <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-3xl items-center gap-2 px-3 sm:px-4">
+          <span className="hidden font-semibold tracking-tight sm:block">ID Card</span>
+          <AdminNav />
+          <ThemeToggle />
+          <form action={logout}>
+            <button className="btn-ghost h-9 !px-3">Keluar</button>
+          </form>
+        </div>
       </header>
-      <div className="p-4 max-w-3xl mx-auto">{children}</div>
+      <main className="mx-auto max-w-3xl p-4 sm:p-6">{children}</main>
     </div>
   );
 }

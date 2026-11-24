@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --bg: #fafaf9; --surface: #ffffff; --subtle: #f5f5f4; --line: #e7e5e4;
+  --fg: #1c1917; --muted: #57534e;
+  --accent: #2563eb; --accent-fg: #ffffff;
+  --ok: #ecfdf5;   --ok-fg: #065f46;
+  --warn: #fffbeb; --warn-fg: #92400e;
+  --err: #fef2f2;  --err-fg: #991b1b;
+  --info: #eff6ff; --info-fg: #1e40af;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0c0a09; --surface: #171412; --subtle: #1f1b19; --line: #2e2926;
+    --fg: #f5f5f4; --muted: #a8a29e;
+    --accent: #60a5fa; --accent-fg: #0c0a09;
+    --ok: #052e1c;   --ok-fg: #6ee7b7;
+    --warn: #2e1f05; --warn-fg: #fcd34d;
+    --err: #2c0b0b;  --err-fg: #fca5a5;
+    --info: #0b1a33; --info-fg: #93c5fd;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c0a09; --surface: #171412; --subtle: #1f1b19; --line: #2e2926;
+  --fg: #f5f5f4; --muted: #a8a29e;
+  --accent: #60a5fa; --accent-fg: #0c0a09;
+  --ok: #052e1c;   --ok-fg: #6ee7b7;
+  --warn: #2e1f05; --warn-fg: #fcd34d;
+  --err: #2c0b0b;  --err-fg: #fca5a5;
+  --info: #0b1a33; --info-fg: #93c5fd;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);           --color-surface: var(--surface);
+  --color-subtle: var(--subtle);   --color-line: var(--line);
+  --color-fg: var(--fg);           --color-muted: var(--muted);
+  --color-accent: var(--accent);   --color-accent-fg: var(--accent-fg);
+  --color-ok: var(--ok);     --color-ok-fg: var(--ok-fg);
+  --color-warn: var(--warn); --color-warn-fg: var(--warn-fg);
+  --color-err: var(--err);   --color-err-fg: var(--err-fg);
+  --color-info: var(--info); --color-info-fg: var(--info-fg);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body { font-family: var(--font-inter), system-ui, sans-serif; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-surface p-4 sm:p-5; }
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-fg
+           placeholder:text-muted outline-none focus:border-accent focus:ring-2 focus:ring-accent/30;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-accent px-4 py-2.5 text-sm font-medium
+           text-accent-fg transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-xl border border-line bg-surface px-4 py-2.5
+           text-sm font-medium text-fg transition hover:bg-subtle disabled:cursor-not-allowed disabled:opacity-50
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  }
+  .alert-ok   { @apply rounded-xl bg-ok text-ok-fg px-4 py-3 text-sm; }
+  .alert-warn { @apply rounded-xl bg-warn text-warn-fg px-4 py-3 text-sm; }
+  .alert-err  { @apply rounded-xl bg-err text-err-fg px-4 py-3 text-sm; }
+  .alert-info { @apply rounded-xl bg-info text-info-fg px-4 py-3 text-sm; }
+  .badge { @apply inline-flex rounded-full px-2 py-0.5 text-xs font-medium; }
 }

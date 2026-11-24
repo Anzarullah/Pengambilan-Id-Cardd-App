@@ -83,24 +83,26 @@ export default function ScanPage() {
     else window.alert('Gagal membatalkan');
   }
 
-  const color =
-    res?.result === 'handed_over' ? 'bg-green-100 text-green-900'
-    : res?.result === 'already' ? 'bg-amber-100 text-amber-900'
-    : 'bg-red-100 text-red-900';
+    const tone =
+    res?.result === 'handed_over' ? 'bg-ok text-ok-fg'
+    : res?.result === 'already' ? 'bg-warn text-warn-fg'
+    : 'bg-err text-err-fg';
 
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-2 text-sm">
-        <input value={device} onChange={(e) => setDevice(e.target.value)} maxLength={40}
-          className="border rounded-lg px-3 py-1.5 w-32" aria-label="Label meja" />
-        <span className="text-gray-600">Discan sesi ini: <b>{count}</b></span>
+        <div className="w-32">
+          <input value={device} onChange={(e) => setDevice(e.target.value)} maxLength={40}
+            className="input !py-1.5" aria-label="Label meja" />
+        </div>
+        <span className="text-muted">Discan sesi ini: <b className="text-fg">{count}</b></span>
       </div>
 
-      <video ref={videoRef} className="w-full rounded-xl bg-black aspect-square object-cover" muted playsInline />
-      {camErr && <p className="text-sm text-red-600">{camErr}</p>}
+      <video ref={videoRef} className="aspect-square w-full rounded-2xl bg-black object-cover" muted playsInline />
+      {camErr && <p className="alert-err">{camErr}</p>}
 
       {res && (
-        <div className={`rounded-xl p-4 space-y-1 ${color}`}>
+        <div className={`space-y-1 rounded-2xl p-4 ${tone}`}>
           {res.result === 'handed_over' && (<>
             <p className="text-xs font-semibold tracking-wide">SERAHKAN KARTU</p>
             <p className="text-2xl font-bold leading-tight">{res.nama}</p>
